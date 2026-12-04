@@ -1,96 +1,130 @@
 
-students = int(input("Enter number of students: "))
+print('------ RESULT MANAGEMENT  -----')
+print('======================================')
+
+student_count = int(input('Enter total students: '))
 
 total = 0
 highest = -1
 lowest = 101
 
-pass_count = 0
-fail_count = 0
-a_plus_count = 0
+passed = 0
+failed = 0
+a_plus = 0
 
-highest_name = ""
-lowest_name = ""
+highest_name = ''
+lowest_name = ''
 
-if students == 0:
-    print("কোনো শিক্ষার্থী নেই")
+students = []
+
+if student_count <= 0:
+    print('কোনো শিক্ষার্থী নেই')
 
 else:
 
-    print("\n---------- Student Results ----------")
-    print(f"{'Name':<10} {'Marks':<10} {'Grade':<10} {'GPA':<10}")
-    print("-" * 42)
+    for i in range(student_count):
 
-    for i in range(students):
+        print(f'\nStudent {i + 1}')
 
-        name = input(f"\nEnter student {i + 1} name: ")
-        marks = int(input("Enter marks: "))
+        name = input('Enter student name: ')
 
-        # Validate marks
-        while marks < 0 or marks > 100:
-            print("Invalid marks! Enter marks between 0 and 100.")
-            marks = int(input("Enter marks again: "))
+        while True:
 
-        # Grade calculation
+            marks = int(input('Enter marks (0-100): '))
+
+            if marks >= 0 and marks <= 100:
+                break
+
+            else:
+                print('Invalid marks! Enter between 0-100.')
+
+
         if marks >= 80:
-            grade = "A+"
+            grade = 'A+'
             gpa = 5.00
-            a_plus_count += 1
+            a_plus += 1
 
         elif marks >= 70:
-            grade = "A"
+            grade = 'A'
             gpa = 4.00
 
         elif marks >= 60:
-            grade = "A-"
+            grade = 'A-'
             gpa = 3.50
 
         elif marks >= 50:
-            grade = "B"
+            grade = 'B'
             gpa = 3.00
 
         elif marks >= 40:
-            grade = "C"
+            grade = 'C'
             gpa = 2.00
 
         elif marks >= 33:
-            grade = "D"
+            grade = 'D'
             gpa = 1.00
 
         else:
-            grade = "F"
+            grade = 'F'
             gpa = 0.00
 
-        # Print student result
-        print(f"{name:<10} {marks:<10} {grade:<10} {gpa:<10.2f}")
 
-        # Calculate total
         total += marks
 
-        # Pass and fail count
-        if marks >= 33:
-            pass_count += 1
-        else:
-            fail_count += 1
 
-        # Highest marks
+        if marks >= 33:
+            passed += 1
+        else:
+            failed += 1
+
+   
         if marks > highest:
             highest = marks
             highest_name = name
 
-        # Lowest marks
+   
         if marks < lowest:
             lowest = marks
             lowest_name = name
 
-    # Summary
-    average = total / students
+    
+        students.append([name, marks, grade, gpa])
 
-    print("\n========== Class Summary ==========")
+    # -----------------------------
+    #        Student Result 
+    # -----------------------------
 
-    print(f"Average Marks : {average:.2f}")
-    print(f"Highest Marks : {highest_name} ({highest})")
-    print(f"Lowest Marks  : {lowest_name} ({lowest})")
-    print(f"Total Pass    : {pass_count}")
-    print(f"Total Fail    : {fail_count}")
-    print(f"A+ Students   : {a_plus_count}")
+    print('\n')
+    print('=' * 55)
+    print('              STUDENT RESULT')
+    print('=' * 55)
+
+    print(f'{"Name":<12} {"Marks":<10} {"Grade":<10} {"GPA":<10}')
+    print('-' * 55)
+
+    for student in students:
+
+        name, marks, grade, gpa = student
+
+        print(f'{name:<12} {marks:<10} {grade:<10} {gpa:<10.2f}')
+
+    print('-' * 55)
+
+    # -----------------------------
+    #         Summary
+    # -----------------------------
+
+    average = total / student_count
+
+    print('\n')
+    print('=' * 40)
+    print('           RESULT SUMMARY')
+    print('=' * 40)
+
+    print(f'Total Students : {student_count}')
+    print(f'Average Marks  : {average:.2f}')
+    print(f'Highest Marks  : {highest} ({highest_name})')
+    print(f'Lowest Marks   : {lowest} ({lowest_name})')
+    print(f'Passed         : {passed}')
+    print(f'Failed         : {failed}')
+    print(f'A+ Students    : {a_plus}')
