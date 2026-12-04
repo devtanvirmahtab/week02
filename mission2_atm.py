@@ -2,62 +2,95 @@ pin_number = 1234
 try_pin_count = 3
 is_login_success = False
 
-try_withdraw_count = 3
-total_reserved_amount = 20000
+total_reserved_amount = 25000
+max_withdraw_amount = 20000
 
 print('Welcome to our Tanvir ATM')
-print("==========================") 
+print("==========================")
 
+# -------------------------
+# PIN Verification
+# -------------------------
 
-while try_pin_count>0:
+while try_pin_count > 0:
+
     input_pin_number = int(input('Enter your Pin Number: '))
+
     if pin_number == input_pin_number:
-        print('Login Success')
-        print(f'Your Current Account Balance = {total_reserved_amount}')
+        print('\nLogin Success!')
+        print(f'Your Current Account Balance = ৳{total_reserved_amount}')
         is_login_success = True
-        break 
+        break
+
     else:
-        print('Wrong pin number!')
-        print('Please Enter right pin number!')
-    try_pin_count -= 1
-    if try_pin_count == 1:
-        print('If enter wrong pin, your account will be lock.')
+        try_pin_count -= 1
+        print('Wrong PIN Number!')
+
+        if try_pin_count > 0:
+            print(f'You have {try_pin_count} attempts left.')
+
 else:
-    print('Your Account Lock')
+    print('আপনার কার্ড আটকে গেছে 🔒')
 
 
+# -------------------------
+# Money Withdrawal
+# -------------------------
 
 if is_login_success:
-    while try_withdraw_count > 0:
-        amount = int(input('Enter Withdrawl amount: '))
-        if amount < 1: 
-            print('Withdral amount will not be 0')
-            print('Try again later \nThank you.')
+
+    while True:
+
+        amount = int(input('\nEnter Withdrawal Amount: '))
+
+        # Transaction Cancel
+        if amount == 0:
+            print('Transaction Cancelled.')
             break
+
+        # Negative Amount
+        elif amount < 0:
+            print('Invalid Amount! Try again.')
+            continue
+
+        # Maximum Withdrawal
+        elif amount > max_withdraw_amount:
+            print('একবারে সর্বোচ্চ ৳20,000')
+            continue
+
+        # Multiple of 500
+        elif amount % 500 != 0:
+            print('৳500-এর গুণিতক দিন')
+            continue
+
+        # Insufficient Balance
+        elif amount > total_reserved_amount:
+            print('Insufficient Balance!')
+            continue
+
         else:
-            if total_reserved_amount >= amount:
-                if amount % 500 == 0:
-                    total_reserved_amount -= amount
-                    print('Balance Withdrawl successfully ',amount)
-                    print(f'Total reserved amount {total_reserved_amount}')
-                    if amount == 0:
-                        print(f'Thank you.')
-                        break
-                    else:
-                        secondTry = input('আরেকটা লেনদেন করবেন? (y/n) ')
-                    if secondTry == 'y':
-                        try_withdraw_count = 3
-                    else:
-                        break
-                else:
-                    print('৳500-এর গুণিতক দিন')
-            else:
-                print('Insufficient balance.')
-                if total_reserved_amount == 20000:
-                    print('একবারে সর্বোচ্চ ৳20,000')
-                if try_withdraw_count == 1:
-                    print('Try again later \nThank you.')
-        
-            try_withdraw_count -=1
-       
-   
+
+            # Update Balance
+            total_reserved_amount -= amount
+
+            # Note Calculation
+            thousand_notes = amount // 1000
+            five_hundred_notes = (amount % 1000) // 500
+
+            # Receipt
+            print('\n========== ATM RECEIPT ==========')
+            print(f'Withdraw Amount       : ৳{amount}')
+            print(f'৳1000 Notes           : {thousand_notes} টি')
+            print(f'৳500 Notes            : {five_hundred_notes} টি')
+            print(f'Remaining Balance     : ৳{total_reserved_amount}')
+            print('=================================')
+
+        # Another Transaction
+        secondTry = input('\nআরেকটা লেনদেন করবেন? (y/n): ').lower()
+
+        if secondTry == 'y':
+            continue
+
+        else:
+            print('\nThank you for using Tanvir ATM.')
+            break
